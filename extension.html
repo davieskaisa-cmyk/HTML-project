@@ -70,32 +70,31 @@
 
     <h2>Contact Me</h2>
 
-    <form>
+  <form id="contactForm">
+    <label>Enter your Name:</label><br>
+    <input type="text" name="name" required>
+    <br><br>
 
-        <label>Enter your Name:</label><br>
-        <input type="text" name="name" required>
-        <br><br>
+    <label>E-mail address:</label><br>
+    <input type="email" name="email" required>
+    <br><br>
 
-        <label>E-mail address:</label><br>
-        <input type="email" name="email" required>
-        <br><br>
+    <label>Message Subject:</label><br>
+    <input type="text" name="subject">
+    <br><br>
 
-        <label>Message Subject:</label><br>
-        <input type="text" name="subject">
-        <br><br>
+    <label>Enter your Message*:</label><br>
+    <textarea name="message" rows="8" cols="40" required></textarea>
+    <br><br>
 
-        <label>Enter your Message*:</label><br>
-        <textarea name="message" rows="8" cols="40" required></textarea>
-        <br><br>
+    <input type="checkbox" name="copy">
+    E-mail a copy of this message to your own address.
+    <br><br>
 
-        <input type="checkbox" name="copy">
-        E-mail a copy of this message to your own address.
-        <br><br>
+    <p id="formError" style="color: red;"></p>
 
-        <input type="submit" value="Send">
-
-    </form>
-
+    <input type="submit" value="Send">
+</form>
     <hr>
 
     <!-- BOTTOM MENU -->
@@ -117,6 +116,45 @@
             <p>&copy;2026 Davies Kaisa, All rights reserved</p>
         </font>
     </footer>
+<script>
+    const form = document.getElementById("contactForm");
+    const errorEl = document.getElementById("formError");
 
+    form.addEventListener("submit", function (event) {
+        const nameValue = form.elements["name"].value.trim();
+        const emailValue = form.elements["email"].value.trim();
+        const subjectValue = form.elements["subject"].value.trim();
+        const messageValue = form.elements["message"].value.trim();
+        const wantsCopy = form.elements["copy"].checked;
+
+        const errors = [];
+
+        if (!nameValue) {
+            errors.push("Please enter your name.");
+        }
+
+        if (!emailValue) {
+            errors.push("Please enter your e-mail address.");
+        }
+
+        if (!messageValue) {
+            errors.push("Please enter your message.");
+        }
+
+       
+        if (wantsCopy && !emailValue) {
+            errors.push("An e-mail address is required to send a copy.");
+        }
+
+        if (errors.length > 0) {
+            event.preventDefault();
+            errorEl.textContent = errors.join(" ");
+            return;
+        }
+
+        errorEl.textContent = "";
+        
+    });
+</script>
 </body>
 </html>
